@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/bookshelf' },
     { path: '/bookshelf/want-to-read' },
     { path: '/podcasts', date: pageDate('podcasts') },
+    ...(site.game.enabled ? [{ path: '/asteroids' }] : []),
     ...travel.map((p) => ({ path: p.url, date: p.date })),
     ...blog.map((p) => ({ path: p.url, date: p.date })),
   ];

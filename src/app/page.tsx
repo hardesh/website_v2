@@ -7,6 +7,9 @@ import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
 import Prose from '@/components/Prose';
 import JsonLd from '@/components/JsonLd';
+import HorizonSky from '@/components/HorizonSky';
+import RiseLink from '@/components/RiseLink';
+import { HORIZON_SRC } from '@/lib/horizon';
 import horizon from '../../public/images/horizon.jpg';
 import styles from './page.module.css';
 
@@ -39,18 +42,22 @@ export default function Home() {
   const lead = typeof about.data.lead === 'string' ? about.data.lead : '';
   const labelStyle = labelVars(about.data.label);
   const image = about.headerImage;
+  // The moving sky is drawn to match the horizon photo, so it only appears over that photo.
+  const skyOn = site.sky.enabled && image === HORIZON_SRC;
 
   return (
-    <div className={styles.home}>
-      <div className={styles.horizon}>
+    <div className={styles.home} data-home>
+      <div className={styles.horizon} data-horizon>
         {image === site.headerImage ? (
           <Image src={horizon} alt="" priority sizes="100vw" />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={image} alt="" />
         )}
+        {skyOn && <HorizonSky settings={site.sky} />}
         {site.homeFade > 0 && <div className={styles.fade} aria-hidden="true" style={{ height: `calc(${Math.min(1, site.homeFade) * 100}% + 2px)` }} />}
       </div>
+      {skyOn && site.game.enabled && <div className={styles.night} aria-hidden="true" />}
 
       <div className={styles.top}>
         <TopBar name={site.name} nav={site.nav} showToggle={false} />
@@ -62,6 +69,11 @@ export default function Home() {
           {about.title}
         </h1>
         <Prose bare className={`${styles.about} ul`} markdown={`${lead ? `**${lead}** ` : ''}${about.body}`} />
+        {site.game.enabled && (
+          <RiseLink href="/asteroids" className={`mono ${styles.play}`}>
+            Play Asteroid Field <span aria-hidden="true">↑</span>
+          </RiseLink>
+        )}
       </main>
 
       <Footer variant="home" />

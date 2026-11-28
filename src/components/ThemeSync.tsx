@@ -3,15 +3,22 @@
 import { useLayoutEffect } from 'react';
 import { usePathname } from 'next/navigation';
 
-/** Keeps data-theme right across client-side navigation: Home is always dark, other pages use the stored choice. */
+/** Pages that are always dark, whatever the stored theme. */
+const DARK = ['/', '/asteroids'];
+
+/**
+ * Keeps data-theme right across client-side navigation: Home and Asteroid Field are always dark, other pages use the
+ * stored choice. Also clears the marker the rise between those two pages leaves behind (see RiseLink).
+ */
 export default function ThemeSync() {
   const pathname = usePathname();
   useLayoutEffect(() => {
     const root = document.documentElement;
-    if (pathname === '/') {
+    if (DARK.includes(pathname)) {
       root.dataset.theme = 'dark';
       return;
     }
+    delete root.dataset.rise;
     let t: string | null = null;
     try {
       t = localStorage.getItem('theme');
