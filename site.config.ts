@@ -12,6 +12,36 @@ export const site = {
   headerImage: '/images/horizon.jpg',
   /** Fraction of the Home image height that fades into the page colour (0 = no fade). */
   homeFade: 0.38,
+  /**
+   * The moving sky over the Home photo. It is drawn to match /images/horizon.jpg, so it only shows over that photo.
+   * Set a number to 0 to turn that layer off.
+   */
+  sky: {
+    enabled: true,
+    /** Twinkling stars in the dark upper sky; 1 = about 260 at 1600 px wide. */
+    starDensity: 1,
+    /** Average seconds between shooting stars (Home and Asteroid Field). */
+    shootingStarEvery: 2,
+    /** 1 = normal speed. */
+    shootingStarSpeed: 1,
+    /** Share of shooting stars that are brighter, orange "fireballs" (0–1). */
+    fireballShare: 0.15,
+    /** Strength of the slow glow along the horizon (0–1). */
+    glow: 0.55,
+    /** Small flickering lights on the night side of the Earth. */
+    cityLights: true,
+  },
+
+  /** Asteroid Field, the game at /asteroids, linked from Home. `enabled: false` removes the link and the page. */
+  game: {
+    enabled: true,
+    /** Most asteroids on screen at once. */
+    maxAsteroids: 5,
+    roundSeconds: 60,
+    /** Large asteroids split into two small ones when hit. */
+    splitLarge: true,
+  },
+
   /** Blog post layout when a post has no `layout:` in its front matter. */
   blogLayout: 'text' as 'text' | 'cover',
 

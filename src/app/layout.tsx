@@ -41,8 +41,8 @@ export const viewport: Viewport = {
   ],
 };
 
-// Runs before first paint: Home is always dark; elsewhere the stored choice, else the system setting.
-const themeScript = `(function(){try{var d=document.documentElement,p=location.pathname.replace(/\\/$/,'');if(p===''||p==='/index.html'){d.dataset.theme='dark';return}var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t}catch(e){}})()`;
+// Runs before first paint: Home and Asteroid Field are always dark; elsewhere the stored choice, else the system setting.
+const themeScript = `(function(){try{var d=document.documentElement,p=location.pathname.replace(/\\/$/,'');if(p===''||p==='/index.html'||p==='/asteroids'||p==='/asteroids.html'){d.dataset.theme='dark';return}var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.dataset.theme=t}catch(e){}})()`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

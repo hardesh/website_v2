@@ -8,6 +8,16 @@ Next.js (App Router, static export) site, deployed to GitHub Pages by `.github/w
 - Settings: `site.config.ts` (header image, home fade, default blog layout, nav, socials).
 - On `npm run build`, `prebuild` writes `public/llms.txt`, `public/llms-full.txt`, post `.md` copies, OG images and travel photos (all git-ignored).
 
+### Moving sky and Asteroid Field
+
+- Home draws a moving sky over the horizon photo (`src/components/HorizonSky.tsx`): twinkling stars, shooting stars,
+  a slow glow along the horizon and city lights. Its settings are `sky` in `site.config.ts`. It is drawn to match
+  `/images/horizon.jpg` (measurements in `src/lib/horizon.ts`), so it only shows over that photo.
+- **Play Asteroid Field** on Home opens the game at `/asteroids` (`src/components/AsteroidField.tsx`), with a rise
+  transition (`src/components/RiseLink.tsx`). Settings are `game` in `site.config.ts`; `enabled: false` removes it.
+- The asteroids are rendered in the browser by `src/lib/asteroids/core.ts`, in a Web Worker made from that function's
+  own source, so `asteroidCore` must stay self-contained (no imports or outside references).
+
 Structured pages (Now, Work, Podcasts): `## Section`, then `### Entry | right-hand label` with bullets,
 or a section that is only a list of `- [Link](url) | label` rows.
 
