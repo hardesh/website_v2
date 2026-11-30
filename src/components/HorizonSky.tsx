@@ -33,6 +33,9 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
     const meteorsOn = shootingStars && shootingStarEvery > 0;
     let W = 0;
     let H = 0;
+    // Where the visible part of the photo starts, as a fraction of its height. 0 on Home; lower in a band that crops it.
+    let vTop = 0;
+    let vBottom = 1;
     let stars: { x: number; y: number; r: number; a: number; w: number; p: number; c: string }[] = [];
     let lights: { x: number; y: number; r: number; a: number; w: number; p: number; drop: boolean }[] = [];
     let glowCv: HTMLCanvasElement | null = null;
@@ -47,6 +50,9 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
       // Layout size, so a CSS transform on the photo (the rise) doesn't change the drawing.
       W = Math.max(1, box.offsetWidth);
       H = Math.max(1, box.offsetHeight);
+      const clip = box.offsetParent as HTMLElement | null;
+      vTop = clip && box.offsetTop < 0 ? clamp(-box.offsetTop / H, 0, 0.3) : 0;
+      vBottom = clip ? clamp((clip.clientHeight - box.offsetTop) / H, vTop + 0.1, 1) : 1;
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
@@ -56,8 +62,9 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
       stars = [];
       const n = Math.round((260 * starDensity * (W * H)) / (1600 * 1085));
       for (let i = 0; i < n; i++) {
-        const v = Math.pow(Math.random(), 1.5) * STAR_CEIL;
-        const vis = Math.pow(clamp(1 - v / STAR_CEIL, 0, 1), 1.3);
+        const d = Math.pow(Math.random(), 1.5) * STAR_CEIL;
+        const v = vTop + d;
+        const vis = Math.pow(clamp(1 - d / STAR_CEIL, 0, 1), 1.3) * (1 - smooth(0.36, 0.46, v));
         const big = Math.random() < 0.06;
         stars.push({
           x: Math.random() * W,
@@ -172,7 +179,7 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
       if (!still && meteorsOn) {
         if (!nextMeteorAt) nextMeteorAt = now + 0.9;
         if (now >= nextMeteorAt) {
-          meteors.push(makeMeteor(W, H, now, shootingStarSpeed, fireballShare, 0.02, 0.24));
+          meteors.push(makeMeteor(W, H, now, shootingStarSpeed, fireballShare, vTop + 0.02, Math.min(vTop + 0.24, vBottom - 0.07)));
           nextMeteorAt = now + meteorGap(shootingStarEvery);
         }
         // Fireballs leave a faint trail that lingers after the head burns out.
@@ -200,7 +207,7 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
           // Fade out entering the bright sky, and never cross the Earth's edge.
           const v = y / H;
           const u = x / W;
-          const fade = (1 - smooth(0.26, 0.44, v)) * (1 - smooth(limb(u) - 0.1, limb(u) - 0.045, v));
+          const fade = (1 - smooth(vTop + 0.26, vTop + 0.44, v)) * (1 - smooth(limb(u) - 0.1, limb(u) - 0.045, v));
           const a = drawMeteor(ctx, m, x, y, p, fade);
           if (a > 0) {
             m.lastX = x;
@@ -234,6 +241,8 @@ export default function HorizonSky({ settings, shootingStars = true }: Props) {
       draw(performance.now());
     });
     resize.observe(box);
+    // In a cropped band the photo can keep its size while the crop moves, so watch the frame as well.
+    if (box.offsetParent) resize.observe(box.offsetParent);
     const io = new IntersectionObserver(([e]) => {
       onScreen = e.isIntersecting;
       update();

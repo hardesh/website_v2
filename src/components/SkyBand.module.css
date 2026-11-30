@@ -1,0 +1,34 @@
+/* Text on the photo always uses the dark palette. */
+.band {
+  --fg: #ede6da;
+  --muted: #c9bfb2;
+  --dim: #a39b8f;
+  --line: rgba(237, 230, 218, 0.35);
+  --hover: #f2c230;
+  --accent: #e4572e;
+  --bg: #100d0c;
+  color: #ede6da;
+  position: relative;
+  overflow: hidden;
+  background: #100d0c;
+  padding-bottom: clamp(64px, 9vw, 120px);
+}
+/* Fades the photo into the page colour (dark or light theme), below the top bar. */
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: clamp(84px, 11vw, 150px);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--page-bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--page-bg) 40%, transparent) 40%,
+    color-mix(in srgb, var(--page-bg) 82%, transparent) 75%,
+    var(--page-bg) 100%
+  );
+  pointer-events: none;
+}
+.inner {
+  position: relative;
+}

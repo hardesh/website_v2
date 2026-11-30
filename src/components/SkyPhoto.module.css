@@ -1,0 +1,41 @@
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  animation: fade-in 500ms ease-out both;
+}
+/* Lets the photo box below size itself against this frame (cqw / cqh). */
+.measured {
+  container-type: size;
+}
+.cover {
+  object-fit: cover;
+}
+/* Same crop as object-fit: cover, horizontally centred, with --focus-y placing it vertically. */
+.photo {
+  position: absolute;
+  width: max(100cqw, 100cqh * var(--aspect));
+  height: max(100cqw / var(--aspect), 100cqh);
+  left: calc((100cqw - max(100cqw, 100cqh * var(--aspect))) / 2);
+  top: calc((100cqh - max(100cqw / var(--aspect), 100cqh)) * var(--focus-y));
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 13, 12, 0.3);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame {
+    animation: none;
+  }
+}

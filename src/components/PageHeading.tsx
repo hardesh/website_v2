@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import site from '@site';
+import SkyPhoto from './SkyPhoto';
 import TopBar from './TopBar';
 import styles from './PageHeading.module.css';
 
@@ -15,8 +15,7 @@ interface Props {
 export default function PageHeading({ eyebrow, heading, headingEm, intro, image = site.headerImage }: Props) {
   return (
     <section className={styles.band}>
-      <Image className={styles.img} src={image} alt="" fill priority sizes="100vw" />
-      <div className={styles.scrim} aria-hidden="true" />
+      <SkyPhoto image={image} focusY={0.45} />
       <div className={styles.fade} aria-hidden="true" />
       <div className={styles.inner}>
         <TopBar name={site.name} nav={site.nav} />

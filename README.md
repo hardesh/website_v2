@@ -10,8 +10,10 @@ Next.js (App Router, static export) site, deployed to GitHub Pages by `.github/w
 
 ### Moving sky and Asteroid Field
 
-- Home draws a moving sky over the horizon photo (`src/components/HorizonSky.tsx`): twinkling stars, shooting stars,
-  a slow glow along the horizon and city lights. Its settings are `sky` in `site.config.ts`. It is drawn to match
+- Every page draws a moving sky over the horizon photo (`src/components/HorizonSky.tsx`): twinkling stars, shooting
+  stars, a slow glow along the horizon and city lights. Home shows the whole photo; pages with a title band show it
+  behind the title (`src/components/SkyPhoto.tsx`); posts and the 404 page show its dark top as a strip behind the
+  top bar (`src/components/SkyBand.tsx`). Settings are `sky` in `site.config.ts`. It is drawn to match
   `/images/horizon.jpg` (measurements in `src/lib/horizon.ts`), so it only shows over that photo.
 - **Play Asteroid Field** on Home opens the game at `/asteroids` (`src/components/AsteroidField.tsx`), with a rise
   transition (`src/components/RiseLink.tsx`). Settings are `game` in `site.config.ts`; `enabled: false` removes it.

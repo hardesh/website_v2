@@ -12,20 +12,6 @@
   overflow: hidden;
   background: #100d0c;
 }
-.img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 45%;
-  animation: fade-in 500ms ease-out both;
-}
-.scrim {
-  position: absolute;
-  inset: 0;
-  background: rgba(16, 13, 12, 0.3);
-}
 /* Fades the bottom of the photo into the page colour (dark or light theme). It sits in the extra bottom
    padding below the title, so the cream text never ends up on the light fade. */
 .fade {
@@ -83,14 +69,6 @@
   color: #ede6da;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
 @keyframes page-in {
   from {
     opacity: 0;
@@ -102,7 +80,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .img,
   .title {
     animation: none;
   }
