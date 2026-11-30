@@ -13,14 +13,14 @@ export const site = {
   /** Fraction of the Home image height that fades into the page colour (0 = no fade). */
   homeFade: 0.38,
   /**
-   * The moving sky over the Home photo. It is drawn to match /images/horizon.jpg, so it only shows over that photo.
+   * The moving sky over the header photo, on every page. It is drawn to match /images/horizon.jpg, so it only shows over that photo.
    * Set a number to 0 to turn that layer off.
    */
   sky: {
     enabled: true,
     /** Twinkling stars in the dark upper sky; 1 = about 260 at 1600 px wide. */
     starDensity: 1,
-    /** Average seconds between shooting stars (Home and Asteroid Field). */
+    /** Average seconds between shooting stars. */
     shootingStarEvery: 2,
     /** 1 = normal speed. */
     shootingStarSpeed: 1,

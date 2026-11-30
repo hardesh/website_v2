@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import path from 'node:path';
-import site from '@site';
 import { fmtDate, type Post } from '@/lib/content';
-import TopBar from './TopBar';
+import SkyBand from './SkyBand';
 import Prose from './Prose';
 import styles from './BlogPost.module.css';
 
@@ -27,7 +26,7 @@ export default function BlogPost({ post, layout, older, newer }: Props) {
 
   return (
     <>
-      <TopBar name={site.name} nav={site.nav} />
+      <SkyBand />
       <main id="main">
         <article>
           {showCover && post.cover && (
